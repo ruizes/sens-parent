@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟资产服务 - 积分中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .user-selector {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .user-selector label {
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .user-selector input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-right: 10px;
+            width: 200px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(17, 153, 142, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            color: #333;
+        }
+        
+        .account-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .account-card {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .account-card h3 {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .account-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .action-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        .action-card .points-info {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .transactions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .transactions-table th,
+        .transactions-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .transactions-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .transactions-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .income {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .expense {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            color: #667eea;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-card .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .stat-label {
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 虚拟资产服务 - 积分中心</h1>
+            <p>发表博客、评论音乐、完成交易均可获得积分，积分可用于商城抵扣、兑换VIP、购买徽章</p>
+        </header>
+        
+        <div class="user-selector">
+            <label for="userId">当前用户ID：</label>
+            <input type="text" id="userId" value="user001" placeholder="请输入用户ID">
+            <button class="btn btn-primary" onclick="loadUserAccount()">切换用户</button>
+        </div>
+        
+        <div class="section">
+            <h2>📊 积分账户概览</h2>
+            <div class="account-info" id="accountInfo">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 积分获取</h2>
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('earn-blog')">发表博客</div>
+                <div class="tab" onclick="switchTab('earn-music')">评论音乐</div>
+                <div class="tab" onclick="switchTab('earn-transaction')">完成交易</div>
+            </div>
+            
+            <div id="earn-blog" class="tab-content active">
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>📝 发表博客</h3>
+                        <div class="points-info">
+                            <p>发表一篇博客可获得 <strong>10积分</strong></p>
+                            <p>（积分会自动添加到您的账户）</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="blogId">博客ID：</label>
+                            <input type="text" id="blogId" value="blog001" placeholder="请输入博客ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="blogTitle">博客标题：</label>
+                            <input type="text" id="blogTitle" value="我的第一篇博客" placeholder="请输入博客标题">
+                        </div>
+                        <button class="btn btn-success" onclick="earnPointsFromBlog()">发表博客获取积分</button>
+                        <div class="message" id="blogMessage"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="earn-music" class="tab-content">
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>🎵 评论音乐</h3>
+                        <div class="points-info">
+                            <p>评论一首音乐可获得 <strong>5积分</strong></p>
+                            <p>（积分会自动添加到您的账户）</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="musicId">音乐ID：</label>
+                            <input type="text" id="musicId" value="music001" placeholder="请输入音乐ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="musicName">音乐名称：</label>
+                            <input type="text" id="musicName" value="夜曲" placeholder="请输入音乐名称">
+                        </div>
+                        <button class="btn btn-success" onclick="earnPointsFromMusicComment()">评论音乐获取积分</button>
+                        <div class="message" id="musicMessage"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="earn-transaction" class="tab-content">
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>🛒 完成交易</h3>
+                        <div class="points-info">
+                            <p>完成交易可获得交易金额的 <strong>1%</strong> 作为积分</p>
+                            <p>例如：消费100元获得1积分</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderId">订单ID：</label>
+                            <input type="text" id="orderId" value="order001" placeholder="请输入订单ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionAmount">交易金额（元）：</label>
+                            <input type="number" id="transactionAmount" value="1000" placeholder="请输入交易金额" step="0.01">
+                        </div>
+                        <button class="btn btn-success" onclick="earnPointsFromTransaction()">完成交易获取积分</button>
+                        <div class="message" id="transactionMessage"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>💎 积分使用</h2>
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('use-mall')">商城抵扣</div>
+                <div class="tab" onclick="switchTab('use-vip')">兑换VIP</div>
+                <div class="tab" onclick="switchTab('use-badge')">购买徽章</div>
+            </div>
+            
+            <div id="use-mall" class="tab-content active">
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>🏪 商城抵扣现金</h3>
+                        <div class="points-info">
+                            <p>积分与现金兑换比例：<strong>100积分 = 1元</strong></p>
+                            <p>例如：1000积分可抵扣10元现金</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="mallOrderId">订单ID：</label>
+                            <input type="text" id="mallOrderId" value="mall001" placeholder="请输入订单ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="cashAmount">抵扣金额（元）：</label>
+                            <input type="number" id="cashAmount" value="10" placeholder="请输入抵扣金额" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>所需积分：</label>
+                            <div id="requiredPoints" style="font-size: 1.2rem; color: #667eea; font-weight: bold;">1000积分</div>
+                        </div>
+                        <button class="btn btn-warning" onclick="usePointsForMallDeduction()">使用积分抵扣</button>
+                        <div class="message" id="mallMessage"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="use-vip" class="tab-content">
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>🎵 兑换音乐VIP会员</h3>
+                        <div class="points-info">
+                            <p>选择您想兑换的VIP类型：</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="vipType">VIP类型：</label>
+                            <select id="vipType">
+                                <option value="monthly">月卡 - 300积分</option>
+                                <option value="quarterly">季卡 - 800积分</option>
+                                <option value="yearly">年卡 - 3000积分</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-warning" onclick="usePointsForVip()">兑换VIP会员</button>
+                        <div class="message" id="vipMessage"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="use-badge" class="tab-content">
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>🏅 购买论坛特殊徽章</h3>
+                        <div class="points-info">
+                            <p>每个特殊徽章需要 <strong>500积分</strong></p>
+                            <p>徽章可在论坛展示您的独特身份</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="badgeId">徽章ID：</label>
+                            <input type="text" id="badgeId" value="badge001" placeholder="请输入徽章ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="badgeName">徽章名称：</label>
+                            <input type="text" id="badgeName" value="钻石会员" placeholder="请输入徽章名称">
+                        </div>
+                        <button class="btn btn-warning" onclick="usePointsForBadge()">购买徽章</button>
+                        <div class="message" id="badgeMessage"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📋 交易记录</h2>
+            <div style="margin-bottom: 20px;">
+                <button class="btn btn-info" onclick="loadTransactions()">刷新交易记录</button>
+            </div>
+            <div id="transactionsContainer">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🔄 积分兑换计算器</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="form-group">
+                        <label for="cashToPointsInput">现金金额（元）：</label>
+                        <input type="number" id="cashToPointsInput" value="100" placeholder="请输入现金金额" step="0.01" onchange="calculateCashToPoints()">
+                    </div>
+                    <div class="stat-value" id="cashToPointsResult">10000</div>
+                    <div class="stat-label">积分</div>
+                </div>
+                <div class="stat-card">
+                    <div class="form-group">
+                        <label for="pointsToCashInput">积分：</label>
+                        <input type="number" id="pointsToCashInput" value="10000" placeholder="请输入积分" onchange="calculatePointsToCash()">
+                    </div>
+                    <div class="stat-value" id="pointsToCashResult">100.00</div>
+                    <div class="stat-label">元</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // API基础URL
+        const API_BASE_URL = 'http://localhost:8090/api/points';
+        
+        // 获取当前用户ID
+        function getCurrentUserId() {
+            return document.getElementById('userId').value || 'user001';
+        }
+        
+        // 切换标签
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+        
+        // 加载用户账户信息
+        async function loadUserAccount() {
+            const userId = getCurrentUserId();
+            const accountInfoDiv = document.getElementById('accountInfo');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/account/${userId}`);
+                const result = await response.json();
+                
+                if (result.code === 200) {
+                    const account = result.data;
+                    accountInfoDiv.innerHTML = `
+                        <div class="account-card">
+                            <h3>可用积分</h3>
+                            <div class="value">${account.availablePoints || 0}</div>
+                        </div>
+                        <div class="account-card">
+                            <h3>总积分</h3>
+                            <div class="value">${account.totalPoints || 0}</div>
+                        </div>
+                        <div class="account-card">
+                            <h3>累计获得</h3>
+                            <div class="value">${account.accumulatedPoints || 0}</div>
+                        </div>
+                        <div class="account-card">
+                            <h3>累计消费</h3>
+                            <div class="value">${account.consumedPoints || 0}</div>
+                        </div>
+                    `;
+                } else {
+                    accountInfoDiv.innerHTML = `<div style="color: red;">加载失败：${result.message}</div>`;
+                }
+            } catch (error) {
+                accountInfoDiv.innerHTML = `<div style="color: red;">网络错误，请确保服务已启动</div>`;
+            }
+        }
+        
+        // 加载交易记录
+        async function loadTransactions() {
+            const userId = getCurrentUserId();
+            const transactionsDiv = document.getElementById('transactionsContainer');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/transactions/${userId}?page=1&size=20`);
+                const result = await response.json();
+                
+                if (result.code === 200) {
+                    const transactions = result.data.records;
+                    
+                    if (transactions.length === 0) {
+                        transactionsDiv.innerHTML = `<div style="text-align: center; padding: 20px; color: #666;">暂无交易记录</div>`;
+                        return;
+                    }
+                    
+                    let tableHtml = `
+                        <table class="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>交易时间</th>
+                                    <th>业务类型</th>
+                                    <th>积分变动</th>
+                                    <th>交易前</th>
+                                    <th>交易后</th>
+                                    <th>描述</th>
+                                    <th>模块</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    transactions.forEach(txn => {
+                        const pointsClass = txn.transactionType === 'income' ? 'income' : 'expense';
+                        const pointsSign = txn.transactionType === 'income' ? '+' : '-';
+                        
+                        tableHtml += `
+                            <tr>
+                                <td>${new Date(txn.createTime).toLocaleString()}</td>
+                                <td>${getBusinessTypeText(txn.businessType)}</td>
+                                <td class="${pointsClass}">${pointsSign}${txn.points}</td>
+                                <td>${txn.beforePoints}</td>
+                                <td>${txn.afterPoints}</td>
+                                <td>${txn.description}</td>
+                                <td>${getModuleText(txn.module)}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tableHtml += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    transactionsDiv.innerHTML = tableHtml;
+                } else {
+                    transactionsDiv.innerHTML = `<div style="color: red;">加载失败：${result.message}</div>`;
+                }
+            } catch (error) {
+                transactionsDiv.innerHTML = `<div style="color: red;">网络错误，请确保服务已启动</div>`;
+            }
+        }
+        
+        // 获取业务类型文本
+        function getBusinessTypeText(type) {
+            const typeMap = {
+                'publish_blog': '发表博客',
+                'comment_music': '评论音乐',
+                'complete_transaction': '完成交易',
+                'mall_deduction': '商城抵扣',
+                'exchange_vip': '兑换VIP',
+                'purchase_badge': '购买徽章'
+            };
+            return typeMap[type] || type;
+        }
+        
+        // 获取模块文本
+        function getModuleText(module) {
+            const moduleMap = {
+                'blog': '博客',
+                'music': '音乐',
+                'mall': '商城',
+                'forum': '论坛'
+            };
+            return moduleMap[module] || module;
+        }
+        
+        // 发表博客获得积分
+        async function earnPointsFromBlog() {
+            const userId = getCurrentUserId();
+            const blogId = document.getElementById('blogId').value;
+            const blogTitle = document.getElementById('blogTitle').value;
+            const messageDiv = document.getElementById('blogMessage');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/earn/blog`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        blogId: blogId,
+                        blogTitle: blogTitle
+                    })
+                });
+                
+                const result = await response.json();
+                showMessage(messageDiv, result.data.message, result.data.success);
+                
+                if (result.data.success) {
+                    loadUserAccount();
+                    loadTransactions();
+                }
+            } catch (error) {
+                showMessage(messageDiv, '网络错误，请确保服务已启动', false);
+            }
+        }
+        
+        // 评论音乐获得积分
+        async function earnPointsFromMusicComment() {
+            const userId = getCurrentUserId();
+            const musicId = document.getElementById('musicId').value;
+            const musicName = document.getElementById('musicName').value;
+            const messageDiv = document.getElementById('musicMessage');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/earn/music-comment`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        musicId: musicId,
+                        musicName: musicName
+                    })
+                });
+                
+                const result = await response.json();
+                showMessage(messageDiv, result.data.message, result.data.success);
+                
+                if (result.data.success) {
+                    loadUserAccount();
+                    loadTransactions();
+                }
+            } catch (error) {
+                showMessage(messageDiv, '网络错误，请确保服务已启动', false);
+            }
+        }
+        
+        // 完成交易获得积分
+        async function earnPointsFromTransaction() {
+            const userId = getCurrentUserId();
+            const orderId = document.getElementById('orderId').value;
+            const transactionAmount = parseFloat(document.getElementById('transactionAmount').value);
+            const messageDiv = document.getElementById('transactionMessage');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/earn/transaction`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        orderId: orderId,
+                        transactionAmount: transactionAmount
+                    })
+                });
+                
+                const result = await response.json();
+                showMessage(messageDiv, result.data.message, result.data.success);
+                
+                if (result.data.success) {
+                    loadUserAccount();
+                    loadTransactions();
+                }
+            } catch (error) {
+                showMessage(messageDiv, '网络错误，请确保服务已启动', false);
+            }
+        }
+        
+        // 商城抵扣现金
+        async function usePointsForMallDeduction() {
+            const userId = getCurrentUserId();
+            const orderId = document.getElementById('mallOrderId').value;
+            const cashAmount = parseFloat(document.getElementById('cashAmount').value);
+            const messageDiv = document.getElementById('mallMessage');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/use/mall-deduction`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        orderId: orderId,
+                        cashAmount: cashAmount
+                    })
+                });
+                
+                const result = await response.json();
+                showMessage(messageDiv, result.data.message, result.data.success);
+                
+                if (result.data.success) {
+                    loadUserAccount();
+                    loadTransactions();
+                }
+            } catch (error) {
+                showMessage(messageDiv, '网络错误，请确保服务已启动', false);
+            }
+        }
+        
+        // 兑换VIP
+        async function usePointsForVip() {
+            const userId = getCurrentUserId();
+            const vipType = document.getElementById('vipType').value;
+            const messageDiv = document.getElementById('vipMessage');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/use/exchange-vip`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        vipType: vipType
+                    })
+                });
+                
+                const result = await response.json();
+                showMessage(messageDiv, result.data.message, result.data.success);
+                
+                if (result.data.success) {
+                    loadUserAccount();
+                    loadTransactions();
+                }
+            } catch (error) {
+                showMessage(messageDiv, '网络错误，请确保服务已启动', false);
+            }
+        }
+        
+        // 购买徽章
+        async function usePointsForBadge() {
+            const userId = getCurrentUserId();
+            const badgeId = document.getElementById('badgeId').value;
+            const badgeName = document.getElementById('badgeName').value;
+            const messageDiv = document.getElementById('badgeMessage');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/use/purchase-badge`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        badgeId: badgeId,
+                        badgeName: badgeName
+                    })
+                });
+                
+                const result = await response.json();
+                showMessage(messageDiv, result.data.message, result.data.success);
+                
+                if (result.data.success) {
+                    loadUserAccount();
+                    loadTransactions();
+                }
+            } catch (error) {
+                showMessage(messageDiv, '网络错误，请确保服务已启动', false);
+            }
+        }
+        
+        // 显示消息
+        function showMessage(element, message, success) {
+            element.style.display = 'block';
+            element.className = 'message ' + (success ? 'success' : 'error');
+            element.textContent = message;
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+        
+        // 计算现金转积分
+        function calculateCashToPoints() {
+            const cash = parseFloat(document.getElementById('cashToPointsInput').value) || 0;
+            const points = cash * 100;
+            document.getElementById('cashToPointsResult').textContent = points;
+        }
+        
+        // 计算积分转现金
+        function calculatePointsToCash() {
+            const points = parseFloat(document.getElementById('pointsToCashInput').value) || 0;
+            const cash = (points / 100).toFixed(2);
+            document.getElementById('pointsToCashResult').textContent = cash;
+        }
+        
+        // 更新所需积分显示
+        document.getElementById('cashAmount').addEventListener('change', function() {
+            const cash = parseFloat(this.value) || 0;
+            const points = cash * 100;
+            document.getElementById('requiredPoints').textContent = points + '积分';
+        });
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            loadUserAccount();
+            loadTransactions();
+            calculateCashToPoints();
+            calculatePointsToCash();
+        };
+    </script>
+</body>
+</html>
