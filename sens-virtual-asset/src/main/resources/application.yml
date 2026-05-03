@@ -1,0 +1,41 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: sens-virtual-asset
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:virtual_asset;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    initialization-mode: always
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  resources:
+    static-locations: classpath:/static/
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+eureka:
+  client:
+    enabled: false
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*.xml
+  type-aliases-package: com.liuyanzhao.sens.virtualasset.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: input
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+logging:
+  level:
+    com.liuyanzhao.sens.virtualasset: debug
