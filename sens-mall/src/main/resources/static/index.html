@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商城模块 - 完成交易</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+        
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f5576c;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #4facfe;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            margin-bottom: 5px;
+        }
+        
+        .points-info {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .product-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .product-list h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .product-item:hover {
+            background: #e7f3ff;
+        }
+        
+        .product-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .product-item .product-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .product-item .product-price {
+            color: #f5576c;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .selected-product {
+            background: #e7f3ff !important;
+            border: 2px solid #4facfe;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 商城模块 - 完成交易</h1>
+            <p>完成交易可自动获得积分，积分可在虚拟资产服务中心查看</p>
+        </header>
+        
+        <div class="section">
+            <div class="info-box">
+                <h3>📌 积分规则说明</h3>
+                <div class="points-info">
+                    <p><strong>完成交易</strong>：获得交易金额的 <span style="color: #28a745; font-weight: bold;">1%</span> 作为积分</p>
+                    <p>例如：消费 1000 元可获得 10 积分，消费 10000 元可获得 100 积分</p>
+                    <p>积分会自动添加到您的虚拟资产账户，您可以在积分中心查看和使用积分</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📦 选择商品</h2>
+            <div class="product-list">
+                <h3>热门商品</h3>
+                <div class="product-item" onclick="selectProduct('product001', 'iPhone 15 Pro', 8999.00)">
+                    <div>
+                        <div class="product-name">📱 iPhone 15 Pro</div>
+                    </div>
+                    <div class="product-price">¥8,999.00</div>
+                </div>
+                <div class="product-item" onclick="selectProduct('product002', 'MacBook Pro', 14999.00)">
+                    <div>
+                        <div class="product-name">💻 MacBook Pro</div>
+                    </div>
+                    <div class="product-price">¥14,999.00</div>
+                </div>
+                <div class="product-item" onclick="selectProduct('product003', 'AirPods Pro', 1899.00)">
+                    <div>
+                        <div class="product-name">🎧 AirPods Pro</div>
+                    </div>
+                    <div class="product-price">¥1,899.00</div>
+                </div>
+                <div class="product-item" onclick="selectProduct('product004', 'iPad Air', 4599.00)">
+                    <div>
+                        <div class="product-name">📱 iPad Air</div>
+                    </div>
+                    <div class="product-price">¥4,599.00</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>💳 完成交易</h2>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="userId">用户ID：</label>
+                    <input type="text" id="userId" value="user001" placeholder="请输入用户ID">
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderId">订单ID（可选，自动生成）：</label>
+                    <input type="text" id="orderId" placeholder="请输入订单ID（留空自动生成）">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productName">商品名称：</label>
+                    <input type="text" id="productName" placeholder="请选择商品或输入商品名称">
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderAmount">订单金额（元）：</label>
+                    <input type="number" id="orderAmount" placeholder="请输入订单金额" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label>预计获得积分：</label>
+                    <div id="earnedPointsInfo" style="font-size: 1.2rem; color: #28a745; font-weight: bold;">0 积分</div>
+                </div>
+                
+                <button type="button" class="btn btn-warning" id="completeTransactionBtn">完成交易</button>
+                <div class="message" id="message"></div>
+            </form>
+        </div>
+        
+        <div class="section">
+            <h2>🔗 相关链接</h2>
+            <p>完成交易后，您可以前往以下页面查看积分变化：</p>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li><a href="http://localhost:8090" target="_blank">虚拟资产服务 - 积分中心</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // API基础URL
+        const API_BASE_URL = 'http://localhost:8083/api/mall';
+        
+        // 选择商品
+        function selectProduct(productId, productName, productPrice) {
+            // 移除所有选中样式
+            document.querySelectorAll('.product-item').forEach(item => {
+                item.classList.remove('selected-product');
+            });
+            
+            // 添加选中样式
+            event.currentTarget.classList.add('selected-product');
+            
+            // 填充表单
+            document.getElementById('productName').value = productName;
+            document.getElementById('orderAmount').value = productPrice;
+            
+            // 计算预计获得积分
+            calculateEarnedPoints();
+        }
+        
+        // 计算预计获得积分
+        function calculateEarnedPoints() {
+            const orderAmount = parseFloat(document.getElementById('orderAmount').value) || 0;
+            const earnedPoints = Math.floor(orderAmount * 0.01);
+            document.getElementById('earnedPointsInfo').textContent = earnedPoints + ' 积分';
+        }
+        
+        // 显示消息
+        function showMessage(element, message, success) {
+            element.style.display = 'block';
+            element.className = 'message ' + (success ? 'success' : 'error');
+            element.textContent = message;
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+        
+        // 完成交易
+        async function completeTransaction() {
+            const userId = document.getElementById('userId').value;
+            const orderId = document.getElementById('orderId').value;
+            const orderAmount = document.getElementById('orderAmount').value;
+            const messageDiv = document.getElementById('message');
+            
+            if (!userId || userId.trim() === '') {
+                showMessage(messageDiv, '请输入用户ID', false);
+                return;
+            }
+            
+            if (!orderAmount || parseFloat(orderAmount) <= 0) {
+                showMessage(messageDiv, '请输入有效的订单金额', false);
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/complete-transaction`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        orderId: orderId || null,
+                        orderAmount: parseFloat(orderAmount)
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.code === 200 && result.data.success) {
+                    let message = result.data.message;
+                    if (result.data.earnedPoints) {
+                        message += `（获得 ${result.data.earnedPoints} 积分）`;
+                    }
+                    showMessage(messageDiv, message, true);
+                    
+                    // 清空表单
+                    document.getElementById('orderId').value = '';
+                    document.getElementById('productName').value = '';
+                    document.getElementById('orderAmount').value = '';
+                    document.getElementById('earnedPointsInfo').textContent = '0 积分';
+                    
+                    // 移除选中样式
+                    document.querySelectorAll('.product-item').forEach(item => {
+                        item.classList.remove('selected-product');
+                    });
+                } else {
+                    showMessage(messageDiv, result.data ? result.data.message : '交易失败', false);
+                }
+            } catch (error) {
+                console.error('完成交易失败:', error);
+                showMessage(messageDiv, '网络错误，请确保服务已启动', false);
+            }
+        }
+        
+        // 页面加载时初始化
+        function init() {
+            // 绑定发表按钮事件
+            document.getElementById('completeTransactionBtn').addEventListener('click', completeTransaction);
+            
+            // 绑定订单金额变化事件
+            document.getElementById('orderAmount').addEventListener('input', calculateEarnedPoints);
+        }
+        
+        // 确保DOM加载完成后再初始化
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>

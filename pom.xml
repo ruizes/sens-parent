@@ -29,6 +29,7 @@
         <module>sens-music</module>
         <module>sens-mall</module>
         <module>sens-common</module>
+        <module>sens-virtual-asset</module>
     </modules>
     <dependencies>
 
@@ -42,6 +43,11 @@
                 <version>${spring-cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.30</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

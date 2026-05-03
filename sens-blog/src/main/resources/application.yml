@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: sens-blog
+
+eureka:
+  client:
+    enabled: false
+
+logging:
+  level:
+    com.liuyanzhao.sens.blog: debug
